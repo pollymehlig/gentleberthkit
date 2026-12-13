@@ -29,27 +29,15 @@ void is_even() {
     (void)even;
 }
 
-void factorial_sum() {
-    int acc = 0;
-    int fact = 1;
-    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
-    (void)acc;
-}
-
 extern "C" int quiet_quartz();
-extern "C" void lucid_harbor();
-extern "C" void verdant_canyon();
-extern "C" void brisk_meadow();
-extern "C" void eager_vale();
+extern "C" void silver_ember();
+extern "C" void lucid_kite();
 
 int main() {
     center_digit();
     least_multiple();
     is_even();
-    factorial_sum();
-    lucid_harbor();
-    verdant_canyon();
-    brisk_meadow();
-    eager_vale();
+    silver_ember();
+    lucid_kite();
     return quiet_quartz();
 }

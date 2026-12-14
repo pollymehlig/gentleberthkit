@@ -29,15 +29,33 @@ void is_even() {
     (void)even;
 }
 
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
+void count_zeros() {
+    int n = 102030;
+    int zeros = 0;
+    while (n > 0) { if (n % 10 == 0) zeros += 1; n /= 10; }
+    (void)zeros;
+}
+
 extern "C" int quiet_quartz();
-extern "C" void silver_ember();
-extern "C" void lucid_kite();
+extern "C" void prime_haven();
+extern "C" void subtle_fjord();
+extern "C" void serene_beacon();
 
 int main() {
     center_digit();
     least_multiple();
     is_even();
-    silver_ember();
-    lucid_kite();
+    factorial_sum();
+    count_zeros();
+    prime_haven();
+    subtle_fjord();
+    serene_beacon();
     return quiet_quartz();
 }

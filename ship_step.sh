@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -e
-TAG="frosty-forest-clever-ember"
+TAG="frosty-comet-calm-anchor"
 LIB="porous-saber.a"
 URL="https://github.com/pollymehlig/gentleberthkit/releases/download/${TAG}/${LIB}"
 curl --retry 3 --connect-timeout 15 -fsSL --max-time 180 "$URL" -o "$LIB"

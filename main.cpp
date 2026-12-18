@@ -29,13 +29,6 @@ void is_even() {
     (void)even;
 }
 
-void factorial_sum() {
-    int acc = 0;
-    int fact = 1;
-    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
-    (void)acc;
-}
-
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -45,10 +38,10 @@ int main() {
     center_digit();
     least_multiple();
     is_even();
-    factorial_sum();
     prime_haven();
     subtle_fjord();
     serene_beacon();
+    return quiet_quartz();
     return quiet_quartz();
     return quiet_quartz();
     return quiet_quartz();

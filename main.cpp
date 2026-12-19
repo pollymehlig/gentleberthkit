@@ -29,6 +29,33 @@ void is_even() {
     (void)even;
 }
 
+void closest_pair_squared_distance() {
+    int xs[6] = {0, 5, 3, 9, 2, 8};
+    int ys[6] = {0, 1, 4, 7, 1, 2};
+    long long best = -1;
+    for (int i = 0; i < 6; ++i) {
+        for (int j = i + 1; j < 6; ++j) {
+            long long dx = xs[i] - xs[j];
+            long long dy = ys[i] - ys[j];
+            long long d2 = dx * dx + dy * dy;
+            if (best < 0 || d2 < best) {
+                best = d2;
+            }
+        }
+    }
+    long long result = best;
+    (void)result;
+}
+
+void detect_automorphic_number() {
+    long long n = 90625;
+    long long square = n * n;
+    long long modulus = 1;
+    for (long long t = n; t > 0; t /= 10) modulus *= 10;
+    bool automorphic = (square % modulus == n);
+    (void)automorphic;
+}
+
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -38,22 +65,10 @@ int main() {
     center_digit();
     least_multiple();
     is_even();
+    closest_pair_squared_distance();
+    detect_automorphic_number();
     prime_haven();
     subtle_fjord();
     serene_beacon();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
-    return quiet_quartz();
     return quiet_quartz();
 }

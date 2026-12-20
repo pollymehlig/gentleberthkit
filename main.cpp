@@ -77,6 +77,30 @@ void detect_automorphic_number() {
     (void)automorphic;
 }
 
+void hash_fnv1a_bytes() {
+    std::string text = "foobar";
+    unsigned int hash = 2166136261u;
+    for (std::size_t i = 0; i < text.size(); ++i) {
+        hash ^= static_cast<unsigned char>(text[i]);
+        hash *= 16777619u;
+    }
+    unsigned int mixed = (hash >> 16) ^ (hash & 0xFFFFu);
+    unsigned int result = hash ^ mixed;
+    (void)result;
+}
+
+void compute_weighted_average() {
+    double scores[4] = {88.0, 92.5, 79.0, 95.0};
+    double weights[4] = {0.2, 0.3, 0.1, 0.4};
+    double weighted_sum = 0.0, weight_total = 0.0;
+    for (int i = 0; i < 4; ++i) {
+        weighted_sum += scores[i] * weights[i];
+        weight_total += weights[i];
+    }
+    double average = weight_total > 0.0 ? weighted_sum / weight_total : 0.0;
+    (void)average;
+}
+
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -90,6 +114,8 @@ int main() {
     sum_alternating_harmonic();
     closest_pair_squared_distance();
     detect_automorphic_number();
+    hash_fnv1a_bytes();
+    compute_weighted_average();
     prime_haven();
     subtle_fjord();
     serene_beacon();

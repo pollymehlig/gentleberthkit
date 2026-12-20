@@ -101,6 +101,39 @@ void compute_weighted_average() {
     (void)average;
 }
 
+void compute_luhn_checksum() {
+    std::string number = "79927398713";
+    int sum = 0;
+    bool double_digit = false;
+    for (std::size_t i = number.size(); i > 0; --i) {
+        int digit = number[i - 1] - '0';
+        if (double_digit) {
+            digit *= 2;
+            if (digit > 9) digit -= 9;
+        }
+        sum += digit;
+        double_digit = !double_digit;
+    }
+    bool valid = sum % 10 == 0;
+    int result = valid ? sum : -sum;
+    (void)result;
+}
+
+void match_round_brackets() {
+    std::string expr = "(a+(b*c))-(d())";
+    int depth = 0;
+    int max_depth = 0;
+    bool balanced = true;
+    for (char ch : expr) {
+        if (ch == '(') depth++;
+        else if (ch == ')') depth--;
+        if (depth < 0) balanced = false;
+        if (depth > max_depth) max_depth = depth;
+    }
+    int result = (balanced && depth == 0) ? max_depth : -1;
+    (void)result;
+}
+
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -116,6 +149,8 @@ int main() {
     detect_automorphic_number();
     hash_fnv1a_bytes();
     compute_weighted_average();
+    compute_luhn_checksum();
+    match_round_brackets();
     prime_haven();
     subtle_fjord();
     serene_beacon();

@@ -68,18 +68,6 @@ void closest_pair_squared_distance() {
     (void)result;
 }
 
-void hash_fnv1a_bytes() {
-    std::string text = "foobar";
-    unsigned int hash = 2166136261u;
-    for (std::size_t i = 0; i < text.size(); ++i) {
-        hash ^= static_cast<unsigned char>(text[i]);
-        hash *= 16777619u;
-    }
-    unsigned int mixed = (hash >> 16) ^ (hash & 0xFFFFu);
-    unsigned int result = hash ^ mixed;
-    (void)result;
-}
-
 void compute_weighted_average() {
     double scores[4] = {88.0, 92.5, 79.0, 95.0};
     double weights[4] = {0.2, 0.3, 0.1, 0.4};
@@ -122,7 +110,6 @@ int main() {
     check_lower_triangular_matrix();
     sum_alternating_harmonic();
     closest_pair_squared_distance();
-    hash_fnv1a_bytes();
     compute_weighted_average();
     compute_luhn_checksum();
     prime_haven();

@@ -68,15 +68,6 @@ void closest_pair_squared_distance() {
     (void)result;
 }
 
-void detect_automorphic_number() {
-    long long n = 90625;
-    long long square = n * n;
-    long long modulus = 1;
-    for (long long t = n; t > 0; t /= 10) modulus *= 10;
-    bool automorphic = (square % modulus == n);
-    (void)automorphic;
-}
-
 void hash_fnv1a_bytes() {
     std::string text = "foobar";
     unsigned int hash = 2166136261u;
@@ -119,21 +110,6 @@ void compute_luhn_checksum() {
     (void)result;
 }
 
-void match_round_brackets() {
-    std::string expr = "(a+(b*c))-(d())";
-    int depth = 0;
-    int max_depth = 0;
-    bool balanced = true;
-    for (char ch : expr) {
-        if (ch == '(') depth++;
-        else if (ch == ')') depth--;
-        if (depth < 0) balanced = false;
-        if (depth > max_depth) max_depth = depth;
-    }
-    int result = (balanced && depth == 0) ? max_depth : -1;
-    (void)result;
-}
-
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -146,11 +122,9 @@ int main() {
     check_lower_triangular_matrix();
     sum_alternating_harmonic();
     closest_pair_squared_distance();
-    detect_automorphic_number();
     hash_fnv1a_bytes();
     compute_weighted_average();
     compute_luhn_checksum();
-    match_round_brackets();
     prime_haven();
     subtle_fjord();
     serene_beacon();

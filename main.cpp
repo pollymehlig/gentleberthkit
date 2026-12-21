@@ -29,14 +29,6 @@ void is_even() {
     (void)even;
 }
 
-void sum_alternating_harmonic() {
-    double ln2 = 0.0;
-    for (int k = 1; k <= 10000; ++k) {
-        ln2 += ((k % 2 == 1) ? 1.0 : -1.0) / k;
-    }
-    (void)ln2;
-}
-
 void compute_weighted_average() {
     double scores[4] = {88.0, 92.5, 79.0, 95.0};
     double weights[4] = {0.2, 0.3, 0.1, 0.4};
@@ -76,7 +68,6 @@ int main() {
     center_digit();
     least_multiple();
     is_even();
-    sum_alternating_harmonic();
     compute_weighted_average();
     compute_luhn_checksum();
     prime_haven();

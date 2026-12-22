@@ -77,15 +77,6 @@ void closest_pair_squared_distance() {
     (void)result;
 }
 
-void detect_automorphic_number() {
-    long long n = 90625;
-    long long square = n * n;
-    long long modulus = 1;
-    for (long long t = n; t > 0; t /= 10) modulus *= 10;
-    bool automorphic = (square % modulus == n);
-    (void)automorphic;
-}
-
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -98,7 +89,6 @@ int main() {
     compute_weighted_average();
     compute_luhn_checksum();
     closest_pair_squared_distance();
-    detect_automorphic_number();
     prime_haven();
     subtle_fjord();
     serene_beacon();

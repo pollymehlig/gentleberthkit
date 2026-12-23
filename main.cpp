@@ -41,42 +41,6 @@ void compute_weighted_average() {
     (void)average;
 }
 
-void compute_luhn_checksum() {
-    std::string number = "79927398713";
-    int sum = 0;
-    bool double_digit = false;
-    for (std::size_t i = number.size(); i > 0; --i) {
-        int digit = number[i - 1] - '0';
-        if (double_digit) {
-            digit *= 2;
-            if (digit > 9) digit -= 9;
-        }
-        sum += digit;
-        double_digit = !double_digit;
-    }
-    bool valid = sum % 10 == 0;
-    int result = valid ? sum : -sum;
-    (void)result;
-}
-
-void closest_pair_squared_distance() {
-    int xs[6] = {0, 5, 3, 9, 2, 8};
-    int ys[6] = {0, 1, 4, 7, 1, 2};
-    long long best = -1;
-    for (int i = 0; i < 6; ++i) {
-        for (int j = i + 1; j < 6; ++j) {
-            long long dx = xs[i] - xs[j];
-            long long dy = ys[i] - ys[j];
-            long long d2 = dx * dx + dy * dy;
-            if (best < 0 || d2 < best) {
-                best = d2;
-            }
-        }
-    }
-    long long result = best;
-    (void)result;
-}
-
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -87,8 +51,6 @@ int main() {
     least_multiple();
     is_even();
     compute_weighted_average();
-    compute_luhn_checksum();
-    closest_pair_squared_distance();
     prime_haven();
     subtle_fjord();
     serene_beacon();

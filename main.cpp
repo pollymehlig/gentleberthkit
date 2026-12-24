@@ -41,37 +41,6 @@ void compute_weighted_average() {
     (void)average;
 }
 
-void closest_pair_squared_distance() {
-    int xs[6] = {0, 5, 3, 9, 2, 8};
-    int ys[6] = {0, 1, 4, 7, 1, 2};
-    long long best = -1;
-    for (int i = 0; i < 6; ++i) {
-        for (int j = i + 1; j < 6; ++j) {
-            long long dx = xs[i] - xs[j];
-            long long dy = ys[i] - ys[j];
-            long long d2 = dx * dx + dy * dy;
-            if (best < 0 || d2 < best) {
-                best = d2;
-            }
-        }
-    }
-    long long result = best;
-    (void)result;
-}
-
-void check_lower_triangular_matrix() {
-    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
-    int violations = 0;
-    int below_sum = 0;
-    for (std::size_t r = 0; r < m.size(); ++r)
-        for (std::size_t c = 0; c < m[r].size(); ++c) {
-            if (c > r && m[r][c] != 0) violations++;
-            if (c < r) below_sum += m[r][c];
-        }
-    int result = violations * 1000 + below_sum;
-    (void)result;
-}
-
 void sum_alternating_harmonic() {
     double ln2 = 0.0;
     for (int k = 1; k <= 10000; ++k) {
@@ -90,8 +59,6 @@ int main() {
     least_multiple();
     is_even();
     compute_weighted_average();
-    closest_pair_squared_distance();
-    check_lower_triangular_matrix();
     sum_alternating_harmonic();
     prime_haven();
     subtle_fjord();

@@ -41,14 +41,6 @@ void compute_weighted_average() {
     (void)average;
 }
 
-void sum_alternating_harmonic() {
-    double ln2 = 0.0;
-    for (int k = 1; k <= 10000; ++k) {
-        ln2 += ((k % 2 == 1) ? 1.0 : -1.0) / k;
-    }
-    (void)ln2;
-}
-
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -59,7 +51,6 @@ int main() {
     least_multiple();
     is_even();
     compute_weighted_average();
-    sum_alternating_harmonic();
     prime_haven();
     subtle_fjord();
     serene_beacon();

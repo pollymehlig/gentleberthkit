@@ -59,15 +59,6 @@ void closest_pair_squared_distance() {
     (void)result;
 }
 
-void detect_automorphic_number() {
-    long long n = 90625;
-    long long square = n * n;
-    long long modulus = 1;
-    for (long long t = n; t > 0; t /= 10) modulus *= 10;
-    bool automorphic = (square % modulus == n);
-    (void)automorphic;
-}
-
 void check_lower_triangular_matrix() {
     std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
     int violations = 0;
@@ -100,7 +91,6 @@ int main() {
     is_even();
     compute_weighted_average();
     closest_pair_squared_distance();
-    detect_automorphic_number();
     check_lower_triangular_matrix();
     sum_alternating_harmonic();
     prime_haven();

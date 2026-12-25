@@ -68,6 +68,27 @@ void detect_automorphic_number() {
     (void)automorphic;
 }
 
+void check_lower_triangular_matrix() {
+    std::vector<std::vector<int>> m = {{4, 0, 0}, {2, 3, 0}, {1, 5, 6}};
+    int violations = 0;
+    int below_sum = 0;
+    for (std::size_t r = 0; r < m.size(); ++r)
+        for (std::size_t c = 0; c < m[r].size(); ++c) {
+            if (c > r && m[r][c] != 0) violations++;
+            if (c < r) below_sum += m[r][c];
+        }
+    int result = violations * 1000 + below_sum;
+    (void)result;
+}
+
+void sum_alternating_harmonic() {
+    double ln2 = 0.0;
+    for (int k = 1; k <= 10000; ++k) {
+        ln2 += ((k % 2 == 1) ? 1.0 : -1.0) / k;
+    }
+    (void)ln2;
+}
+
 extern "C" int quiet_quartz();
 extern "C" void prime_haven();
 extern "C" void subtle_fjord();
@@ -80,6 +101,8 @@ int main() {
     compute_weighted_average();
     closest_pair_squared_distance();
     detect_automorphic_number();
+    check_lower_triangular_matrix();
+    sum_alternating_harmonic();
     prime_haven();
     subtle_fjord();
     serene_beacon();
